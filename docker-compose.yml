@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    depends_on:
+      - db
+    ports:
+      - "7000:8000"
+  db:
+    image: postgres:15
+    container_name: computer_store_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_key
+      POSTGRES_DB: computer_store_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: computer_store_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: secret_key
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
